@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaiah Smith Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a student's work shown plainly to employers
+   IDEA a Swiss transit timetable: each project is a "stop" with a big hanging number of its year
+   PICTURE the real screens of the work, large: converter dashboard with two phone screens laid over it
+   COLOUR white ground, black ink, signal red accent, one grey; night is #0e0e0e
+   TYPE Archivo wide 800 for display + Archivo for text
+   LAYOUT name and contact across the top, picture full width beneath; projects as wide bands, text left, screens right; phone stacks title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#0b0b0b,#f2f2f2);--line:light-dark(#dcdcdc,#2c2c2c);--red:#e4002b;--panel:light-dark(#f3f3f3,#181818)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--rule);padding:12px max(5vw,16px)}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.mark{font-weight:800;font-stretch:112%;letter-spacing:-.02em;text-decoration:none}
+.mark b{color:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover,.links a:focus-visible{color:var(--red)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{font-weight:800;font-stretch:118%;font-size:clamp(44px,7.4vw,96px);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.role{font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:2px solid var(--rule);margin:0}
+.facts div{padding:12px 14px 14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--rule);text-decoration:none;font-weight:600}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;margin-top:clamp(28px,4vw,48px);padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 0;background:#8b0045;overflow:hidden}
+.stage .desk{width:68%;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
+.stage .ph{position:absolute;bottom:-14%;width:17.5%;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+.stage .p1{right:calc(clamp(16px,3vw,40px) + 19%)}
+.stage .p2{right:clamp(16px,3vw,40px);bottom:-6%}
+.cap{font-size:13px;color:var(--mute);margin:10px 0 0}
+h2{font-weight:800;font-stretch:112%;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;border-bottom:4px solid var(--rule);padding-bottom:14px}
+.sechead p{margin:0;color:var(--mute);max-width:36em}
+.proj{display:grid;grid-template-columns:8.6em minmax(0,1fr) minmax(0,1.25fr);gap:20px 36px;padding-block:clamp(28px,4vw,52px);border-bottom:1px solid var(--line);align-items:start}
+.yr{font-weight:800;font-stretch:118%;font-size:clamp(36px,4.2vw,54px);line-height:.9;color:var(--red);letter-spacing:-.03em}
+.yr small{display:block;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:8px;font-stretch:100%}
+h3{font-weight:800;font-stretch:108%;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+.course{font-size:15px;color:var(--mute);margin:0 0 14px}
+.proj ul{margin:0 0 16px;padding-left:1.1em}
+.proj li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important;margin:0!important}
+.tags li{font-size:13px;font-weight:600;border:1.5px solid var(--rule);padding:3px 10px;margin:0!important}
+.shots{display:grid;gap:12px}
+.shots.duo{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:end}
+.shots img{border:1px solid var(--line)}
+.term{background:#1b1d20;padding:14px;border-radius:6px}
+.term img{border:0}
+.uml{grid-column:1/-1;margin:0}
+.uml img{background:#111;border:1px solid var(--line)}
+.tree{background:var(--panel);border-top:4px solid var(--red);padding:20px 22px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tree p{margin:0 0 10px;font:600 14px/1.4 Archivo,system-ui,sans-serif;color:var(--mute)}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tree li:last-child{border-bottom:0}
+.tree b{font-weight:700}
+.tree span{font-family:Archivo,system-ui,sans-serif;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;margin-top:28px}
+.job{padding:16px 0;border-top:2px solid var(--rule)}
+.job h4{margin:0;font-size:19px;font-weight:700}
+.job .when{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.job p{margin:0}
+.skills{display:grid;gap:0}
+.skills div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:2px solid var(--rule)}
+.skills dt{font-weight:700}
+.skills dd{margin:0}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+footer h2{color:var(--bg)}
+footer p{margin:0}
+footer a{color:var(--bg)}
+.mail{font-weight:700;font-size:clamp(18px,2.4vw,26px);overflow-wrap:anywhere}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.uml{grid-column:1/-1}.proj .yr{grid-column:1/-1;display:flex;align-items:baseline;gap:14px}.proj .yr small{margin:0}}
+@media(max-width:720px){.hero .intro,.two{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}.proj .shots{order:2}.proj .txt{order:3}.proj .uml{order:4}.stage .desk{width:100%}.stage{padding-bottom:22%}.stage .ph{width:30%;bottom:-8%}.stage .p1{right:36%}.stage .p2{bottom:-2%}}
+@media(max-width:600px){.shots.duo{grid-template-columns:minmax(0,1fr) minmax(0,.42fr)}.skills div{grid-template-columns:minmax(0,1fr);gap:4px}.tree li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:no-preference){.stage .ph{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.stage .p2{animation-delay:.12s}@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Isaiah Smith<b>.</b></a>
+    <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap intro">
+    <div>
+      <h1>Isaiah Smith</h1>
+      <p class="role">Computing student specialising in Information Systems at the University of the Southern Caribbean. I build business software in C#, Java, C++ and for the web, and I bring real experience from banking operations and customer support.</p>
+      <div class="cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Trinidad and Tobago</dd></div>
+      <div><dt>Degree</dt><dd>BSc Computing, 2027</dd></div>
+      <div><dt>Looking for</dt><dd>IT, business systems and fintech roles</dd></div>
+      <div><dt>Recent role</dt><dd>NCB Merchant Bank</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <div class="stage" aria-label="Currency Converter POS screens">
+      <img class="desk" src="img/converter-dashboard.jpg" alt="Currency Converter POS desktop dashboard showing total sales, conversions and recent transactions" width="1250" height="612">
+      <img class="ph p1" src="img/converter-mobile-dashboard.png" alt="Mobile dashboard screen" width="403" height="853">
+      <img class="ph p2" src="img/converter-mobile-transactions.png" alt="Mobile transactions screen" width="397" height="853">
+    </div>
+    <p class="cap">Currency Converter POS: desktop and mobile screens I designed in Figma for my Business Programming course.</p>
+  </div>
+</header>
+
+<section class="band" id="projects" aria-labelledby="ph">
+  <div class="wrap">
+    <div class="sechead"><h2 id="ph">Projects</h2><p>Course projects from my BSc and one personal build, most recent first.</p></div>
+
+    <article class="proj">
+      <div class="yr">2026<small>Feb – Apr</small></div>
+      <div class="txt">
+        <h3>Currency Converter POS</h3>
+        <p class="course">CPTR352 Business Programming</p>
+        <ul>
+          <li>A Windows Forms app in C# for small businesses in Trinidad and Tobago that handle international transactions.</li>
+          <li>Converts between 12 currencies, including TTD, USD, JMD, BBD and XCD, using live rates from ExchangeRate-API.</li>
+          <li>Saves every conversion to a Microsoft Access database, with login, searchable history, a metrics dashboard and PDF sales reports.</li>
+          <li>Designed desktop, web and mobile versions in Figma, then built the web version in React and Tailwind CSS.</li>
+        </ul>
+        <ul class="tags"><li>C#</li><li>.NET</li><li>MS Access</li><li>REST API</li><li>React</li><li>Figma</li><li>GitHub</li></ul>
+      </div>
+      <div class="shots duo">
+        <img src="img/converter-dashboard.jpg" alt="Desktop dashboard of the Currency Converter POS" width="1250" height="612">
+        <img src="img/converter-mobile-transactions.png" alt="Mobile transactions list" width="397" height="853" style="border:0">
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="yr">2026<small>March</small></div>
+      <div class="txt">
+        <h3>CPU Scheduling Simulator</h3>
+        <p class="course">CPTR282 Operating Systems</p>
+        <ul>
+          <li>A menu-driven C++ program that shows how an operating system decides which process runs next.</li>
+          <li>Simulates First-Come First-Served, Round Robin and Shortest Job Next using queues and priority queues.</li>
+          <li>Calculates each process's waiting and turnaround time, plus the averages, so the algorithms can be compared.</li>
+        </ul>
+        <ul class="tags"><li>C++</li><li>Data structures</li><li>Algorithms</li></ul>
+      </div>
+      <figure class="shots" style="margin:0">
+        <div class="term"><img src="img/cpu-scheduler-output.jpg" alt="Terminal output of the simulator: three processes with arrival and burst times, then a table of wait and turnaround times with averages" width="548" height="570"></div>
+        <figcaption class="cap">A First-Come First-Served run with three processes.</figcaption>
+      </figure>
+    </article>
+
+    <article class="proj">
+      <div class="yr">2025<small>November</small></div>
+      <div class="txt">
+        <h3>Smart Home Automation System</h3>
+        <p class="course">CPTR421 Object-Oriented Design and Programming</p>
+        <ul>
+          <li>A Java Swing app that creates and controls simulated smart devices: lights, thermostats, smart speakers and ceiling fans.</li>
+          <li>Built on seven design patterns: Factory, Singleton, Command, Observer, Strategy, Composite and Decorator, plus an Adapter for an older ceiling fan class.</li>
+          <li>Undo and redo for device actions, rooms that group devices together, energy monitoring, and Manual, Scheduled and AI control modes.</li>
+          <li>Planned with a full UML class diagram and documented with Javadoc.</li>
+        </ul>
+        <ul class="tags"><li>Java</li><li>Swing</li><li>Design patterns</li><li>UML</li><li>Javadoc</li></ul>
+      </div>
+      <figure class="shots" style="margin:0">
+        <img src="img/smarthome-app.png" alt="The Smart Home app window after adding a light, thermostat, smart speaker and ceiling fan, turning the light on and running AI control" width="954" height="419" style="box-shadow:0 10px 30px -14px rgba(0,0,0,.45)">
+        <figcaption class="cap">The app running: four devices added, the light switched on, then AI control applied to every device.</figcaption>
+      </figure>
+      <figure class="uml">
+        <img src="img/smarthome-uml.png" alt="UML class diagram of the Smart Home system showing SmartDevice, Command, Observer and ControlStrategy interfaces and their implementing classes" width="2000" height="1091">
+        <figcaption class="cap">UML class diagram: devices, commands, strategies, the factory and builder, the composite room, the decorator and the adapter.</figcaption>
+      </figure>
+    </article>
+
+    <article class="proj">
+      <div class="yr">2026<small>Personal</small></div>
+      <div class="txt">
+        <h3>The Gilded Edition</h3>
+        <p class="course">Bookshop website, built with AI-assisted development</p>
+        <ul>
+          <li>A responsive storefront for an online bookshop selling deluxe and collector's editions.</li>
+          <li>Separate desktop and mobile layouts, a product catalogue, a step-by-step ordering guide and a special-order request form.</li>
+          <li>Its own brand identity: logo, colour palette and type, with accessibility features like visible keyboard focus and reduced-motion support.</li>
+        </ul>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>Responsive design</li><li>Branding</li></ul>
+      </div>
+      <div class="shots duo">
+        <img src="img/gilded-desktop.jpg" alt="The Gilded Edition home page on desktop" width="1440" height="900">
+        <img src="img/gilded-mobile.jpg" alt="The Gilded Edition home page on a phone" width="390" height="844">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="experience" aria-labelledby="eh" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="sechead"><h2 id="eh">Experience</h2><p>Work in banking operations, data and customer support.</p></div>
+    <div class="two">
+      <div class="job">
+        <h4>Client Support Officer, NCB Merchant Bank</h4>
+        <p class="when">June – August 2024 · Port of Spain</p>
+        <p>Processed and verified IPO subscription forms and payments, reconciled hundreds of client records in the IPO database, prepared batch control sheets for bank deposits and resolved document issues directly with brokers.</p>
+      </div>
+      <div class="job">
+        <h4>Contract placements, Eve Anderson Recruitment</h4>
+        <p class="when">November 2024 – present</p>
+        <p>Customer experience representative for a data breach service, logging and tracking cases in Salesforce CRM. Stock clerk at Ansa Motors, handling inventory data entry and stock reconciliation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" aria-labelledby="sh">
+  <div class="wrap">
+    <div class="sechead"><h2 id="sh">Skills</h2><p>BSc Computing, Information Systems emphasis, University of the Southern Caribbean. Expected 2027.</p></div>
+    <dl class="skills" style="margin-top:28px">
+      <div><dt>Languages</dt><dd>C#, Java, C++, Python, JavaScript, HTML, CSS</dd></div>
+      <div><dt>Frameworks</dt><dd>.NET Windows Forms, React, Tailwind CSS</dd></div>
+      <div><dt>Data and tools</dt><dd>Microsoft Access, REST APIs, JSON, Visual Studio, GitHub, Figma, UML</dd></div>
+      <div><dt>Business</dt><dd>Salesforce CRM, Microsoft Office, data reconciliation, inventory management</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Open to internships and entry-level roles in IT, business systems and fintech.</p>
+    </div>
+    <div>
+      <p class="mail"><a href="mailto:isaiah.smithtt200516@gmail.com">isaiah.smithtt200516@gmail.com</a></p>
+      <p style="margin-top:6px;opacity:.75">Belmont, Trinidad and Tobago</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
